@@ -1,9 +1,16 @@
 // Rock Paper Scissors Game
-// Plays a ganme of RPS with the computer
+// Plays a game of RPS with the computer
 
 
 // Get Player choice
 
+function getHumanChoice() {
+    return prompt("Rock, Paper, or Scissors?")
+}
+
+let playerChoice = getHumanChoice()
+
+console.log(playerChoice) // Test to see what info is sent
 
 
 // Get computer choice
