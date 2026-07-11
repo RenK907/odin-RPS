@@ -32,10 +32,12 @@ function playRound(player, computer) {
     // Takes player and computer choices. 
     // Compares player to computer and determines a winnder for each outcome.
 
+    // Print out the choices
     console.log(`Player choice: ${player}`)
     console.log(`Computer choice: ${computer}`)
 
-    switch (player) {
+    //Compare player choice to computer choice and add to respective scores.
+    switch (player.toLowerCase()) { //convert player choice to lower case for comparison
         case "rock":
             if (computer === "paper") {
                 console.log("Computer wins!")
