@@ -37,58 +37,59 @@ console.log("Computer: " + computerChoice)
 let computerScore = 0
 let playerScore = 0
 
-switch (playerChoice) {
-    case "rock":
-        if (computerChoice === "paper") {
-            console.log("Computer wins!")
-            computerScore++
-            break
-        } else if (computerChoice === "scissors") {
-            console.log("Player Wins!")
-            playerScore++
-            break
-        } else {
-            console.log("Tie!")
-            break
-        }
-    case "paper":
-        if (computerChoice === "paper") {
-            console.log("Tie!")
-            break
-        } else if (computerChoice === "scissors") {
-            console.log("Computer Wins!")
-            computerScore++
-            break
-        } else {
-            console.log("Player Wins!")
-            playerScore++
-            break
-        }
-    case "sissors":
-        if (computerChoice === "paper") {
-            console.log("Player wins!")
-            playerScore++
-            break
-        } else if (computerChoice === "scissors") {
-            console.log("Tie!")
-            break
-        } else {
-            console.log("Computer wins!")
-            computerScore++
-            break
-        }
-    default:
-        console.log("Error! how did we get here?")
-}
+function playRound(player, computer) {
+    // Takes player and computer choices. 
+    // Compares player to computer and determines a winnder for each outcome.
 
-console.log(`Final Score: Computer: ${computerScore} Player: ${playerScore}`)
+    switch (player) {
+        case "rock":
+            if (computer === "paper") {
+                console.log("Computer wins!")
+                computerScore++
+                break
+            } else if (computer === "scissors") {
+                console.log("Player Wins!")
+                playerScore++
+                break
+            } else {
+                console.log("Tie!")
+                break
+            }
+        case "paper":
+            if (computer === "paper") {
+                console.log("Tie!")
+                break
+            } else if (computer === "scissors") {
+                console.log("Computer Wins!")
+                computerScore++
+                break
+            } else {
+                console.log("Player Wins!")
+                playerScore++
+                break
+            }
+        case "sissors":
+            if (computer === "paper") {
+                console.log("Player wins!")
+                playerScore++
+                break
+            } else if (computer === "scissors") {
+                console.log("Tie!")
+                break
+            } else {
+                console.log("Computer wins!")
+                computerScore++
+                break
+            }
+        default:
+            console.log("Error! how did we get here?")
+    }
 
+}// Play for 5 rounds
 
-
-// Print the winner of that round
-
-
-// Add to and Save score for each round
+playRound(playerChoice, computerChoice)
 
 
 // Print the results after 5 rounds.
+
+console.log(`Final Score: Computer: ${computerScore} Player: ${playerScore}`)
