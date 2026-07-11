@@ -15,6 +15,22 @@ console.log(playerChoice) // Test to see what info is sent
 
 // Get computer choice
 
+function getComputerChoice() {
+    let randomNum = Math.random()
+
+    if (randomNum < 0.33) {
+        return "Rock"
+    } else if (randomNum > 0.33 && randomNum < 0.66) {
+        return "Paper"
+    } else {
+        return "Scissors"
+    }
+}
+
+let computerChoice = getComputerChoice()
+
+console.log(computerChoice)
+
 
 // Play round
 
