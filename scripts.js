@@ -8,10 +8,6 @@ function getHumanChoice() {
     return prompt("Rock, Paper, or Scissors?")
 }
 
-let playerChoice = "Rock"
-playerChoice = playerChoice.toLocaleLowerCase()
-console.log("Player: " + playerChoice) // Test to see what info is sent
-
 
 // Get computer choice
 
@@ -27,11 +23,6 @@ function getComputerChoice() {
     }
 }
 
-let computerChoice = getComputerChoice()
-
-console.log("Computer: " + computerChoice)
-
-
 // Play round
 
 let computerScore = 0
@@ -40,6 +31,9 @@ let playerScore = 0
 function playRound(player, computer) {
     // Takes player and computer choices. 
     // Compares player to computer and determines a winnder for each outcome.
+
+    console.log(`Player choice: ${player}`)
+    console.log(`Computer choice: ${computer}`)
 
     switch (player) {
         case "rock":
@@ -68,7 +62,7 @@ function playRound(player, computer) {
                 playerScore++
                 break
             }
-        case "sissors":
+        case "scissors":
             if (computer === "paper") {
                 console.log("Player wins!")
                 playerScore++
@@ -87,9 +81,20 @@ function playRound(player, computer) {
 
 }// Play for 5 rounds
 
-playRound(playerChoice, computerChoice)
-
+playRound(getHumanChoice(), getComputerChoice())
+playRound(getHumanChoice(), getComputerChoice())
+playRound(getHumanChoice(), getComputerChoice())
+playRound(getHumanChoice(), getComputerChoice())
+playRound(getHumanChoice(), getComputerChoice())
 
 // Print the results after 5 rounds.
 
 console.log(`Final Score: Computer: ${computerScore} Player: ${playerScore}`)
+
+if (playerScore > computerScore) {
+    console.log("Player Won!")
+} else if (computerScore > playerScore) {
+    console.log("Computer Won!")
+} else {
+    console.log("Tied?")
+}
