@@ -29,7 +29,7 @@ let computerScore = 0
 let playerScore = 0
 
 function playRound(player, computer) {
-    // Takes player and computer choices. 
+    // Takes player and computer choices.
     // Compares player to computer and determines a winnder for each outcome.
 
     // Print out the choices
@@ -81,15 +81,11 @@ function playRound(player, computer) {
             console.log("Error! how did we get here?")
     }
 
-}// Play for 5 rounds
+}// Play 5 rounds
 
-playRound(getHumanChoice(), getComputerChoice())
-playRound(getHumanChoice(), getComputerChoice())
-playRound(getHumanChoice(), getComputerChoice())
-playRound(getHumanChoice(), getComputerChoice())
-playRound(getHumanChoice(), getComputerChoice())
 
-// Print the results after 5 rounds.
+
+// Display the results.
 
 console.log(`Final Score: Computer: ${computerScore} Player: ${playerScore}`)
 
