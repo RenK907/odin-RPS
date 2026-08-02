@@ -65,6 +65,26 @@ function playRound(player, computer) {
 
 }
 
+//// Button Logic
+
+
+// takes outcome, updates score
+function decideResults(outcome) { 
+
+    if (outcome === "player") {
+        playerScore++
+        console.log("player won!")
+    } else if (outcome === "computer")  {
+        computerScore++
+        console.log("computer won!")
+    } else if (outcome === "tie") {
+        console.log("tie!")
+    } else {
+        console.log("There was an error somewhere!")
+    }
+
+}
+
 
 //// Set up HTML Variables and initial state of display
 
@@ -94,25 +114,12 @@ let scissorsBtn = document.querySelector("#Scissors")
 // add event listener to buttons that plays a round when one is clicked
 
 rockBtn.addEventListener('click', () => {
+
+    //figure results and update score 
     
-    let roundResult = playRound("rock", getComputerChoice())
+    decideResults(playRound("rock", getComputerChoice()))
 
-
-    if (roundResult === "player") {
-        playerScore++
-        console.log("player won!")
-    } else if (roundResult === "computer")  {
-        computerScore++
-        console.log("computer won!")
-    } else if (roundResult === "tie") {
-        console.log("tie!")
-    } else {
-        console.log("There was an error somewhere!")
-    }
-
-    console.log(`Player Score: ${playerScore} Computer Score: ${computerScore}`)
-
-    // update the display to show score
+    // update the display to show current score
 
     currentScoreDisplay.textContent = `Player: ${playerScore} Computer: ${computerScore}`
 
@@ -121,24 +128,11 @@ rockBtn.addEventListener('click', () => {
 })
 paperBtn.addEventListener('click', () => {
     
-    let roundResult = playRound("paper", getComputerChoice())
+    l//figure results and update score 
+    
+    decideResults(playRound("paper", getComputerChoice()))
 
-
-    if (roundResult === "player") {
-        playerScore++
-        console.log("player won!")
-    } else if (roundResult === "computer")  {
-        computerScore++
-        console.log("computer won!")
-    } else if (roundResult === "tie") {
-        console.log("tie!")
-    } else {
-        console.log("There was an error somewhere!")
-    }
-
-    console.log(`Player Score: ${playerScore} Computer Score: ${computerScore}`)
-
-    // update the display to show score
+    // update the display to show current score
 
     currentScoreDisplay.textContent = `Player: ${playerScore} Computer: ${computerScore}`
 
@@ -147,35 +141,17 @@ paperBtn.addEventListener('click', () => {
 })
 scissorsBtn.addEventListener('click', () => {
     
-    let roundResult = playRound("scissors", getComputerChoice())
+    //figure results and update score 
+    
+    decideResults(playRound("scissors", getComputerChoice()))
 
-
-    if (roundResult === "player") {
-        playerScore++
-        console.log("player won!")
-    } else if (roundResult === "computer")  {
-        computerScore++
-        console.log("computer won!")
-    } else if (roundResult === "tie") {
-        console.log("tie!")
-    } else {
-        console.log("There was an error somewhere!")
-    }
-
-    console.log(`Player Score: ${playerScore} Computer Score: ${computerScore}`)
-
-    // update the display to show score
+    // update the display to show current score
 
     currentScoreDisplay.textContent = `Player: ${playerScore} Computer: ${computerScore}`
 
     //display.appendChild(currentScoreDisplay)
 
 })
-
-
-//// Display the results
-
-
 
 // Display the winner once a player reaches 5 points
 
