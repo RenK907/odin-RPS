@@ -67,7 +67,6 @@ function playRound(player, computer) {
 
 //// Button Logic
 
-
 // takes outcome, updates score
 function decideResults(outcome) { 
 
@@ -91,8 +90,6 @@ function displayResults(){
 
     if (playerScore === 5 || computerScore === 5) {
   
-        console.log("game reached 5 points!")
-  
         if (playerScore > computerScore) {
             currentScoreDisplay.textContent = "Player Won!"
             console.log("Player Won the Game!")
@@ -105,12 +102,10 @@ function displayResults(){
 
     } else {
         currentScoreDisplay.textContent = `Player: ${playerScore} Computer: ${computerScore}`
-        console.log("Game not yet at 5 points!")
     }
 
 
 }
-
 
 //// Set up HTML Variables and initial state of display
 
@@ -119,7 +114,6 @@ let currentScoreDisplay = document.createElement("p")
 
 currentScoreDisplay.textContent = `Player: None Computer: None` //initial state of score, hard coded
 display.appendChild(currentScoreDisplay)
-
 
 //// Main play and score logic
 
@@ -131,7 +125,6 @@ let playerScore = 0
 let rockBtn = document.querySelector("#Rock")
 let paperBtn = document.querySelector("#Paper")
 let scissorsBtn = document.querySelector("#Scissors")
-
 
 // add event listener to buttons that plays a round when one is clicked
 
@@ -168,13 +161,3 @@ scissorsBtn.addEventListener('click', () => {
     displayResults()
 
 })
-
-// console.log(`Final Score: Computer: ${computerScore} Player: ${playerScore}`)
-
-// if (playerScore > computerScore) {
-//     console.log("Player Won!")
-// } else if (computerScore > playerScore) {
-//     console.log("Computer Won!")
-// } else {
-//     console.log("Tied?")
-// }
