@@ -4,6 +4,8 @@
 
 // Get Player choice
 
+
+
 function getHumanChoice() {
     return prompt("Rock, Paper, or Scissors?")
 }
@@ -81,11 +83,20 @@ function playRound(player, computer) {
             console.log("Error! how did we get here?")
     }
 
-}// Play 5 rounds
+}//// Play a round
+
+// add event listener to buttons that plays a round when one is clicked
+
+let rockBtn = document.querySelector("#Rock")
+let paperBtn = document.querySelector("#Paper")
+let scissorsBtn = document.querySelector("#Scissors")
+
+rockBtn.addEventListener('click', () => console.log("Rock Button was Pressed!")) //logs in place for testing for now
+paperBtn.addEventListener('click', () => console.log("Paper Button was Pressed!"))
+scissorsBtn.addEventListener('click', () => console.log("Scissors Button was Pressed!"))
 
 
-
-// Display the results.
+//// Display the results.
 
 console.log(`Final Score: Computer: ${computerScore} Player: ${playerScore}`)
 
