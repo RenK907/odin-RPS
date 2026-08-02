@@ -29,10 +29,13 @@ function getComputerChoice() {
 
 let computerScore = 0
 let playerScore = 0
+let roundCounter = 0 //tracks the number of rounds
 
 function playRound(player, computer) {
     // Takes player and computer choices.
     // Compares player to computer and determines a winnder for each outcome.
+
+    roundCounter++ // increase the counter
 
     // Print out the choices
     console.log(`Player choice: ${player}`)
@@ -83,27 +86,34 @@ function playRound(player, computer) {
             console.log("Error! how did we get here?")
     }
 
-}//// Play a round
+}
 
-// add event listener to buttons that plays a round when one is clicked
+//// Play a round
+
+
+// add each button to a variable
 
 let rockBtn = document.querySelector("#Rock")
 let paperBtn = document.querySelector("#Paper")
 let scissorsBtn = document.querySelector("#Scissors")
 
-rockBtn.addEventListener('click', () => console.log("Rock Button was Pressed!")) //logs in place for testing for now
-paperBtn.addEventListener('click', () => console.log("Paper Button was Pressed!"))
-scissorsBtn.addEventListener('click', () => console.log("Scissors Button was Pressed!"))
+// add event listener to buttons that plays a round when one is clicked
+
+rockBtn.addEventListener('click', () => playRound("rock", getComputerChoice()))
+paperBtn.addEventListener('click', () => playRound("paper", getComputerChoice()))
+scissorsBtn.addEventListener('click', () => playRound("scissors", getComputerChoice()))
 
 
 //// Display the results.
 
-console.log(`Final Score: Computer: ${computerScore} Player: ${playerScore}`)
+// console.log(`Final Score: Computer: ${computerScore} Player: ${playerScore}`)
 
-if (playerScore > computerScore) {
-    console.log("Player Won!")
-} else if (computerScore > playerScore) {
-    console.log("Computer Won!")
-} else {
-    console.log("Tied?")
-}
+// if (playerScore > computerScore) {
+//     console.log("Player Won!")
+// } else if (computerScore > playerScore) {
+//     console.log("Computer Won!")
+// } else {
+//     console.log("Tied?")
+// }
+
+console.log("test")
