@@ -2,16 +2,13 @@
 // Plays a game of RPS with the computer
 
 
-// Get Player choice
-
-
+//// Get Player choice
 
 function getHumanChoice() {
     return prompt("Rock, Paper, or Scissors?")
 }
 
-
-// Get computer choice
+//// Get computer choice
 
 function getComputerChoice() {
     let randomNum = Math.random()
@@ -25,65 +22,55 @@ function getComputerChoice() {
     }
 }
 
-// Play round
+//// Round playing Logic
 
 let computerScore = 0
 let playerScore = 0
-let roundCounter = 0 //tracks the number of rounds
 
 function playRound(player, computer) {
-    // Takes player and computer choices.
-    // Compares player to computer and determines a winnder for each outcome.
-
-    roundCounter++ // increase the counter
-
-    // Print out the choices
+    // Takes player and computer choices. Returns who wins as string.
+    
+    // Print out the choices for testing
     console.log(`Player choice: ${player}`)
     console.log(`Computer choice: ${computer}`)
 
-    //Compare player choice to computer choice and add to respective scores.
+    //Compare player choice to computer choice and declares a winner.
     switch (player.toLowerCase()) { //convert player choice to lower case for comparison
         case "rock":
             if (computer === "paper") {
-                console.log("Computer wins!")
-                computerScore++
+                return "computer"
                 break
             } else if (computer === "scissors") {
-                console.log("Player Wins!")
-                playerScore++
+                return "player"
                 break
             } else {
-                console.log("Tie!")
+                return "tie"
                 break
             }
         case "paper":
             if (computer === "paper") {
-                console.log("Tie!")
+                return "tie"
                 break
             } else if (computer === "scissors") {
-                console.log("Computer Wins!")
-                computerScore++
+                return "computer"
                 break
             } else {
-                console.log("Player Wins!")
-                playerScore++
+                return "player"
                 break
             }
         case "scissors":
             if (computer === "paper") {
-                console.log("Player wins!")
-                playerScore++
+                return "player"
                 break
             } else if (computer === "scissors") {
-                console.log("Tie!")
+                return "tie"
                 break
             } else {
-                console.log("Computer wins!")
-                computerScore++
+                return "computer"
                 break
             }
         default:
-            console.log("Error! how did we get here?")
+            return "error"
     }
 
 }
@@ -104,7 +91,25 @@ paperBtn.addEventListener('click', () => playRound("paper", getComputerChoice())
 scissorsBtn.addEventListener('click', () => playRound("scissors", getComputerChoice()))
 
 
-//// Display the results.
+//// Display the results
+
+const display = document.querySelector("#display")
+
+// Display current score
+
+let currentScoreDisplay = document.createElement("p")
+currentScoreDisplay.textContent = `Player: ${playerScore} Computer: ${computerScore}`
+
+display.appendChild(currentScoreDisplay)
+
+
+// Display the winner once a player reaches 5 points
+
+
+
+
+
+
 
 // console.log(`Final Score: Computer: ${computerScore} Player: ${playerScore}`)
 
@@ -115,5 +120,3 @@ scissorsBtn.addEventListener('click', () => playRound("scissors", getComputerCho
 // } else {
 //     console.log("Tied?")
 // }
-
-console.log("test")
