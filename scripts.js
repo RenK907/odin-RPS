@@ -83,6 +83,32 @@ function decideResults(outcome) {
         console.log("There was an error somewhere!")
     }
 
+    
+}
+
+// handles display changes until a score reaches 5, then annouces winner
+function displayResults(){
+
+    if (playerScore === 5 || computerScore === 5) {
+  
+        console.log("game reached 5 points!")
+  
+        if (playerScore > computerScore) {
+            currentScoreDisplay.textContent = "Player Won!"
+            console.log("Player Won the Game!")
+        } else if (computerScore > playerScore) {
+            currentScoreDisplay.textContent = "Computer Won!"
+            console.log("Computer Won he Game!")
+        } else {
+            console.log("Tied?")
+        }
+
+    } else {
+        currentScoreDisplay.textContent = `Player: ${playerScore} Computer: ${computerScore}`
+        console.log("Game not yet at 5 points!")
+    }
+
+
 }
 
 
@@ -95,20 +121,16 @@ currentScoreDisplay.textContent = `Player: None Computer: None` //initial state 
 display.appendChild(currentScoreDisplay)
 
 
-//// Play a round
+//// Main play and score logic
 
 let computerScore = 0
 let playerScore = 0
-
 
 // add each button to a variable
 
 let rockBtn = document.querySelector("#Rock")
 let paperBtn = document.querySelector("#Paper")
 let scissorsBtn = document.querySelector("#Scissors")
-
-
-
 
 
 // add event listener to buttons that plays a round when one is clicked
@@ -121,22 +143,18 @@ rockBtn.addEventListener('click', () => {
 
     // update the display to show current score
 
-    currentScoreDisplay.textContent = `Player: ${playerScore} Computer: ${computerScore}`
-
-    //display.appendChild(currentScoreDisplay)
+    displayResults()
 
 })
 paperBtn.addEventListener('click', () => {
     
-    l//figure results and update score 
+    //figure results and update score 
     
     decideResults(playRound("paper", getComputerChoice()))
 
     // update the display to show current score
 
-    currentScoreDisplay.textContent = `Player: ${playerScore} Computer: ${computerScore}`
-
-    //display.appendChild(currentScoreDisplay)
+    displayResults()
 
 })
 scissorsBtn.addEventListener('click', () => {
@@ -147,19 +165,9 @@ scissorsBtn.addEventListener('click', () => {
 
     // update the display to show current score
 
-    currentScoreDisplay.textContent = `Player: ${playerScore} Computer: ${computerScore}`
-
-    //display.appendChild(currentScoreDisplay)
+    displayResults()
 
 })
-
-// Display the winner once a player reaches 5 points
-
-
-
-
-
-
 
 // console.log(`Final Score: Computer: ${computerScore} Player: ${playerScore}`)
 
